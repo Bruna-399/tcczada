@@ -11,7 +11,7 @@ const Home = () => {
             <h1>Cidade Inteligente, Vida Sustentável</h1>
             <p>Transforme sua cidade com soluções inovadoras de gestão pública</p>
             <Link to="/inscricao" className="btn-primary btn-large">
-              Começar Agora
+              Junte-se a Nós
             </Link>
           </div>
         </div>
@@ -49,7 +49,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Stats Section */}
+      {}
       <section className="stats">
         <div className="container">
           <div className="stats-grid">

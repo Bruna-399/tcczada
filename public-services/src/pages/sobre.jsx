@@ -1,5 +1,6 @@
 import React from 'react'
 
+
 const Sobre = () => {
   return (
     <div className="sobre-page">
@@ -39,10 +40,10 @@ const Sobre = () => {
               </ul>
             </div>
             
-            <div className="sobre-image">
-              <div className="image-placeholder">
-                <i className="fas fa-city"></i>
-                <p>Imagem representativa da cidade sustentável</p>
+            <div >
+              <div >
+                <i></i>
+              
               </div>
             </div>
           </div>

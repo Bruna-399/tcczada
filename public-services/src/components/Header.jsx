@@ -9,7 +9,7 @@ const Header = () => {
       <div className="container">
         <div className="logo">
           <i className="fas fa-leaf"></i>
-          <span>Cidade Sustentável</span>
+          <span>Aura Verde</span>
         </div>
         
         <nav className={`nav ${isMenuOpen ? 'nav-open' : ''}`}>
@@ -19,6 +19,8 @@ const Header = () => {
           <Link to="/inscricao" className="btn-primary" onClick={() => setIsMenuOpen(false)}>
             Cadastrar
           </Link>
+          {}
+          
         </nav>
 
         <button 

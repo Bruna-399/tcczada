@@ -9,7 +9,7 @@ import Sobre from './pages/sobre'
 import './styles/main.css'
 import './styles/components.css'
 import './styles/responsive.css'
-import Admin from './pages/admin/admin'
+
 function App() {
   return (
     <Router>
@@ -21,8 +21,6 @@ function App() {
             <Route path="/inscricao" element={<Inscricao />} />
             <Route path="/servicos" element={<Servicos />} />
             <Route path="/sobre" element={<Sobre />} />
-            <Route path="/admin" element={<Admin />} />
-            
           </Routes>
         </main>
         <Footer />

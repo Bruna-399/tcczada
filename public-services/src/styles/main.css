@@ -1,11 +1,9 @@
-/* Container */
 .container {
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 20px;
   }
   
-  /* Botões */
   .btn-primary {
     background: var(--primary-color);
     color: var(--white);
@@ -32,7 +30,6 @@
     font-size: 1.1em;
   }
   
-  /* Header */
   .header {
     background: var(--white);
     box-shadow: var(--shadow);
@@ -89,7 +86,6 @@
     color: var(--text-color);
   }
   
-  /* Hero Section */
   .hero {
     background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
     color: var(--white);
@@ -109,7 +105,6 @@
     opacity: 0.9;
   }
   
-  /* Features Section */
   .features {
     padding: 80px 0;
     background: var(--white);
@@ -154,8 +149,7 @@
     margin-bottom: 1rem;
     color: var(--text-color);
   }
-  
-  /* Stats Section */
+
   .stats {
     padding: 80px 0;
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -180,7 +174,6 @@
     opacity: 0.9;
   }
   
-  /* Footer */
   .footer {
     background: var(--text-color);
     color: var(--white);
@@ -230,7 +223,6 @@
     opacity: 0.8;
   }
   
-  /* Page Hero */
   .page-hero {
     background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
     color: var(--white);
@@ -248,7 +240,6 @@
     opacity: 0.9;
   }
   
-  /* Serviços Page */
   .servicos-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -282,7 +273,6 @@
     color: var(--text-color);
   }
   
-  /* Sobre Page */
   .sobre-content {
     padding: 80px 0;
   }
@@ -336,7 +326,6 @@
     margin-bottom: 1rem;
   }
   
-  /* Página de Inscrição */
   .inscricao {
     padding: 120px 0 80px;
     min-height: 100vh;
@@ -435,7 +424,6 @@
     color: var(--text-color);
   }
   
-  /* Main content adjustment for fixed header */
   main {
     margin-top: 80px;
   }

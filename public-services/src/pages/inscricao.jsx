@@ -23,7 +23,6 @@ const Inscricao = () => {
       [name]: value
     }))
     
-    // Clear error when user starts typing
     if (errors[name]) {
       setErrors(prev => ({
         ...prev,
@@ -31,7 +30,6 @@ const Inscricao = () => {
       }))
     }
   }
-
   const handleSubmit = async (e) => {
     e.preventDefault()
     const newErrors = validateForm(formData)
@@ -43,22 +41,48 @@ const Inscricao = () => {
     
     setIsSubmitting(true)
     
-    // Simulate API call
-    setTimeout(() => {
-      setIsSubmitting(false)
-      setIsSubmitted(true)
-      setFormData({
-        nome: '',
-        email: '',
-        telefone: '',
-        cidade: '',
-        estado: '',
-        tipoCadastro: 'cidadão',
-        mensagem: ''
-      })
-    }, 2000)
-  }
+    try {
 
+      const response = await fetch('http://localhost:3000/api/inscricoes', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          nome: formData.nome,
+          email: formData.email,
+          telefone: formData.telefone,
+          cidade: formData.cidade,
+          estado: formData.estado,
+          tipo_cadastro: formData.tipoCadastro, 
+          mensagem: formData.mensagem
+        })
+      })
+      
+      const result = await response.json()
+      
+      if (result.success) {
+    
+        setIsSubmitted(true)
+        setFormData({
+          nome: '',
+          email: '',
+          telefone: '',
+          cidade: '',
+          estado: '',
+          tipoCadastro: 'cidadão',
+          mensagem: ''
+        })
+      } else {
+        setErrors({ submit: result.error || 'Erro ao realizar cadastro' })
+      }
+      
+    } catch (error) {
+      setErrors({ submit: 'Erro de conexão com o servidor' })
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
   if (isSubmitted) {
     return (
       <div className="inscricao">
@@ -206,7 +230,7 @@ const Inscricao = () => {
                 </>
               ) : (
                 'Cadastrar'
-              )}
+              )}  
             </button>
           </form>
         </div>
