@@ -5,33 +5,102 @@ const cors = require('cors');
 const app = express();
 const PORT = 3000;
 
+// Middlewares
 app.use(cors());
 app.use(express.json());
 
+// Conexão com MySQL - COM MAIS OPÇÕES
 const db = mysql.createConnection({
   host: 'localhost',
   user: 'root',
   password: 'root',
   database: 'meubanco',
-  port: 3306
+  port: 3306,
+  multipleStatements: true // permite múltiplas queries
 });
 
+// Conectar ao MySQL com tratamento melhor
 db.connect((error) => {
   if (error) {
-    console.log('Erro MySQL:', error.message);
+    console.log('❌ Erro MySQL:', error.message);
+    console.log('💡 Dica: Verifique se:');
+    console.log('   - MySQL está rodando');
+    console.log('   - Banco "meubanco" existe');
+    console.log('   - Usuário/senha estão corretos');
   } else {
-    console.log('Conectado ao MySQL!');
+    console.log('✅ Conectado ao MySQL!');
+    
+    // Criar tabela automaticamente se não existir
+    const createTableSQL = `
+      CREATE TABLE IF NOT EXISTS inscricoes (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        nome VARCHAR(100) NOT NULL,
+        email VARCHAR(100) NOT NULL,
+        telefone VARCHAR(20) NOT NULL,
+        cidade VARCHAR(50) NOT NULL,
+        estado VARCHAR(2) NOT NULL,
+        tipo_cadastro VARCHAR(50) NOT NULL,
+        mensagem TEXT,
+        data_inscricao TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      )
+    `;
+    
+    db.query(createTableSQL, (err) => {
+      if (err) {
+        console.log('❌ Erro ao criar tabela:', err.message);
+      } else {
+        console.log('✅ Tabela "inscricoes" verificada/criada!');
+      }
+    });
   }
 });
 
+// Rota de teste melhorada
 app.get('/', (req, res) => {
   res.json({ 
-    message: 'API funcionando!',
-    database: 'Conectado'
+    message: '🚀 API funcionando!',
+    endpoints: {
+      test: '/test-db',
+      create: 'POST /api/inscricoes',
+      list: 'GET /api/inscricoes'
+    }
   });
 });
 
+// Teste de banco completo
+app.get('/test-db', (req, res) => {
+  // Primeiro verifica a conexão
+  db.query('SELECT 1 + 1 AS result', (error, results) => {
+    if (error) {
+      return res.json({ 
+        success: false, 
+        error: `Erro de conexão: ${error.message}` 
+      });
+    }
+    
+    // Depois verifica a tabela
+    db.query('SELECT COUNT(*) as total FROM inscricoes', (countError, countResults) => {
+      if (countError) {
+        return res.json({
+          success: false,
+          error: `Tabela não encontrada: ${countError.message}`
+        });
+      }
+      
+      res.json({
+        success: true,
+        message: '✅ Banco e tabela OK!',
+        conexao: results[0].result,
+        total_inscricoes: countResults[0].total
+      });
+    });
+  });
+});
+
+// 📝 ROTA PARA SALVAR INSCRIÇÃO COM DEBUG
 app.post('/api/inscricoes', (req, res) => {
+  console.log('📥 Dados recebidos:', req.body);
+  
   const { 
     nome, 
     email, 
@@ -42,38 +111,60 @@ app.post('/api/inscricoes', (req, res) => {
     mensagem 
   } = req.body;
   
+  // Validação
+  if (!nome || !email || !telefone || !cidade || !estado || !tipo_cadastro) {
+    console.log('❌ Validação falhou - campos obrigatórios faltando');
+    return res.status(400).json({
+      success: false,
+      error: 'Todos os campos obrigatórios devem ser preenchidos'
+    });
+  }
+
   const query = `
     INSERT INTO inscricoes 
     (nome, email, telefone, cidade, estado, tipo_cadastro, mensagem) 
     VALUES (?, ?, ?, ?, ?, ?, ?)
   `;
   
-  db.query(query, [
-    nome, email, telefone, cidade, estado, tipo_cadastro, mensagem
-  ], (error, results) => {
+  const values = [nome, email, telefone, cidade, estado, tipo_cadastro, mensagem || ''];
+  console.log('📋 Query:', query);
+  console.log('🎯 Valores:', values);
+  
+  db.query(query, values, (error, results) => {
     if (error) {
-      console.log('Erro ao salvar:', error);
-      return res.json({ 
+      console.log('❌ Erro MySQL:', error);
+      return res.status(500).json({ 
         success: false, 
-        error: 'Erro ao salvar inscrição' 
+        error: `Erro no banco: ${error.message}` 
       });
     }
     
+    console.log('✅ Inserido com ID:', results.insertId);
+    
     res.json({
       success: true,
-      message: ' Cadastro realizado com sucesso!',
+      message: '✅ Cadastro realizado com sucesso!',
       id: results.insertId
     });
   });
 });
 
+// 📋 LISTAR INSCRIÇÕES
 app.get('/api/inscricoes', (req, res) => {
-  const query = 'SELECT * FROM inscricoes ORDER BY id DESC';
+  console.log('📤 Buscando inscrições...');
+  
+  const query = 'SELECT * FROM inscricoes ORDER BY data_inscricao DESC';
   
   db.query(query, (error, results) => {
     if (error) {
-      return res.json({ error: 'Erro ao buscar inscrições' });
+      console.log('❌ Erro ao buscar:', error);
+      return res.status(500).json({ 
+        success: false, 
+        error: `Erro ao buscar: ${error.message}` 
+      });
     }
+    
+    console.log(`✅ Encontradas ${results.length} inscrições`);
     
     res.json({
       success: true,
@@ -83,47 +174,8 @@ app.get('/api/inscricoes', (req, res) => {
   });
 });
 
-app.delete('/api/inscricoes/:id', (req, res) => {
-  const { id } = req.params;
-  
-  const query = 'DELETE FROM inscricoes WHERE id = ?';
-  
-  db.query(query, [id], (error, results) => {
-    if (error) {
-      console.error('Erro ao excluir:', error);
-      return res.json({ success: false, error: 'Erro ao excluir' });
-    }
-    
-    res.json({
-      success: true,
-      message: 'Inscrição excluída com sucesso!'
-    });
-  });
-});
-
-app.get('/api/admin/stats', (req, res) => {
-  const query = `
-    select
-      count(*) as total,
-      count(distinct cidade) as cidades,
-      tipo_cadastro,
-      count(*) as quantidade
-    from inscricoes 
-    group by tipo_cadastro
-  `;
-  
-  db.query(query, (error, results) => {
-    if (error) {
-      return res.json({ error: 'Erro ao buscar estatísticas' });
-    }
-    res.json({ success: true, stats: results });
-  });
-});
-
 app.listen(PORT, () => {
-  console.log('='.repeat(50));
-  console.log(`API rodando: http://localhost:${PORT}`);
-  console.log(' Pronta para receber cadastros!');
-  console.log('='.repeat(50));
+  console.log('='.repeat(60));
+  console.log(`🚀 API rodando: http://localhost:${PORT}`);
+  console.log('='.repeat(60));
 });
-
