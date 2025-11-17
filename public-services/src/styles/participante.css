@@ -1,0 +1,247 @@
+.participacao-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  }
+  
+  .participacao-header {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.9) 0%, rgba(118, 75, 162, 0.9) 100%);
+    color: white;
+    padding: 80px 0 60px;
+    text-align: center;
+  }
+  
+  .participacao-header h1 {
+    font-size: 3em;
+    margin-bottom: 20px;
+    font-weight: 700;
+  }
+  
+  .participacao-header p {
+    font-size: 1.3em;
+    opacity: 0.9;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  
+  .plataformas-section {
+    padding: 80px 0;
+    background: white;
+  }
+  
+  .plataformas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+  }
+  
+  .plataforma-card {
+    background: #f8f9fa;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    border-top: 4px solid;
+  }
+  
+  .plataforma-card:hover {
+    transform: translateY(-5px);
+  }
+  
+  .plataforma-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 20px;
+  }
+  
+  .plataforma-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5em;
+    flex-shrink: 0;
+    color: white;
+  }
+  
+  .plataforma-titulos h3 {
+    margin: 0;
+    color: #2c3e50;
+    font-size: 1.4em;
+    font-weight: 700;
+  }
+  
+  .plataforma-titulos p {
+    margin: 5px 0 0;
+    color: #7f8c8d;
+    font-size: 0.95em;
+  }
+  
+  .plataforma-itens {
+    margin: 25px 0 0 0;
+  }
+  
+  .plataforma-item {
+    padding: 10px 0;
+    color: #2c3e50;
+    font-weight: 500;
+    border-bottom: 1px solid #e9ecef;
+    font-size: 0.95em;
+  }
+  
+  .plataforma-item:last-child {
+    border-bottom: none;
+  }
+  
+  .beneficios-section {
+    padding: 80px 0;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  }
+  
+  .section-title {
+    text-align: center;
+    font-size: 2.5em;
+    color: #2c3e50;
+    margin-bottom: 50px;
+    font-weight: 700;
+  }
+  
+  .beneficios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+  }
+  
+  .beneficio-card {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+  }
+  
+  .beneficio-card:hover {
+    transform: translateY(-5px);
+  }
+  
+  .beneficio-icon {
+    font-size: 3em;
+    margin-bottom: 20px;
+  }
+  
+  .beneficio-card h3 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+    font-size: 1.4em;
+    font-weight: 700;
+  }
+  
+  .beneficio-card p {
+    color: #7f8c8d;
+    line-height: 1.6;
+  }
+  
+  .participacao-footer {
+    background: #2c3e50;
+    color: white;
+    padding: 50px 0 20px;
+  }
+  
+  .footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+  
+  .footer-brand h3 {
+    font-size: 1.8em;
+    margin-bottom: 10px;
+    color: #667eea;
+  }
+  
+  .footer-brand p {
+    color: #bdc3c7;
+  }
+  
+  .footer-nav h4,
+  .footer-contact h4,
+  .footer-social h4 {
+    color: #667eea;
+    margin-bottom: 20px;
+    font-size: 1.2em;
+  }
+  
+  .footer-nav ul {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .footer-nav li {
+    padding: 8px 0;
+    color: #bdc3c7;
+    cursor: pointer;
+    transition: color 0.3s ease;
+  }
+  
+  .footer-nav li:hover {
+    color: #667eea;
+  }
+  
+  .footer-contact p,
+  .footer-social p {
+    color: #bdc3c7;
+    margin-bottom: 10px;
+  }
+  
+  .footer-bottom {
+    border-top: 1px solid #34495e;
+    padding-top: 20px;
+    text-align: center;
+    color: #bdc3c7;
+  }
+  
+  @media (max-width: 768px) {
+    .participacao-header h1 {
+      font-size: 2.2em;
+    }
+    
+    .participacao-header p {
+      font-size: 1.1em;
+    }
+    
+    .plataformas-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .beneficios-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .footer-content {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+    
+    .section-title {
+      font-size: 2em;
+    }
+    
+    .plataforma-header {
+      flex-direction: column;
+      text-align: center;
+    }
+    
+    .plataforma-icon {
+      align-self: center;
+    }
+  }

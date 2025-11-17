@@ -1,269 +1,182 @@
 .sobre-page {
-    min-height: 100vh;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  }
-  
-  /* Hero Section */
-  .page-hero {
-    background: linear-gradient(135deg, rgba(102, 126, 234, 0.9) 0%, rgba(118, 75, 162, 0.9) 100%);
-    color: white;
-    padding: 80px 0 60px;
-    text-align: center;
-  }
-  
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.page-hero {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.9) 0%, rgba(118, 75, 162, 0.9) 100%);
+  color: white;
+  padding: 80px 0 60px;
+  text-align: center;
+}
+
+.page-hero h1 {
+  font-size: 3em;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.page-hero p {
+  font-size: 1.3em;
+  opacity: 0.9;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.missao-visao {
+  padding: 80px 0;
+  background: white;
+}
+
+.missao-visao-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 40px;
+}
+
+.card-missao, .card-visao {
+  background: #f8f9fa;
+  padding: 40px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  border-top: 4px solid #667eea;
+}
+
+.card-icon {
+  font-size: 3em;
+  margin-bottom: 20px;
+}
+
+.card-missao h2, .card-visao h2 {
+  color: #2c3e50;
+  margin-bottom: 20px;
+  font-size: 1.8em;
+}
+
+.card-missao p, .card-visao p {
+  color: #7f8c8d;
+  line-height: 1.6;
+  font-size: 1.1em;
+}
+
+.valores-section {
+  padding: 80px 0;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2.5em;
+  color: #2c3e50;
+  margin-bottom: 50px;
+  font-weight: 700;
+}
+
+.valores-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.valor-card {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.valor-card:hover {
+  transform: translateY(-5px);
+}
+
+.valor-icon {
+  font-size: 2.5em;
+  margin-bottom: 15px;
+}
+
+.valor-card h3 {
+  color: #2c3e50;
+  margin-bottom: 15px;
+  font-size: 1.3em;
+}
+
+.valor-card p {
+  color: #7f8c8d;
+  line-height: 1.5;
+}
+
+.oferta-section {
+  padding: 80px 0;
+  background: white;
+}
+
+.oferta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.oferta-card {
+  background: #f8f9fa;
+  padding: 40px 30px;
+  border-radius: 12px;
+  text-align: center;
+  border-top: 4px solid #764ba2;
+  transition: transform 0.3s ease;
+}
+
+.oferta-card:hover {
+  transform: translateY(-5px);
+}
+
+.oferta-icon {
+  font-size: 2.5em;
+  margin-bottom: 20px;
+}
+
+.oferta-card h3 {
+  color: #2c3e50;
+  margin-bottom: 20px;
+  font-size: 1.4em;
+}
+
+.oferta-card p {
+  color: #7f8c8d;
+  line-height: 1.6;
+  font-size: 1.1em;
+}
+
+@media (max-width: 768px) {
   .page-hero h1 {
-    font-size: 3em;
-    margin-bottom: 20px;
-    font-weight: 700;
+    font-size: 2.2em;
   }
   
   .page-hero p {
-    font-size: 1.3em;
-    opacity: 0.9;
-    max-width: 600px;
-    margin: 0 auto;
-  }
-  
-  /* Container */
-  .container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px;
-  }
-  
-  /* Missão e Visão */
-  .missao-visao {
-    padding: 80px 0;
-    background: white;
+    font-size: 1.1em;
   }
   
   .missao-visao-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-    gap: 40px;
-  }
-  
-  .card-missao, .card-visao {
-    background: #f8f9fa;
-    padding: 40px;
-    border-radius: 15px;
-    text-align: center;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-    border-top: 4px solid #667eea;
-  }
-  
-  .card-icon {
-    font-size: 3em;
-    margin-bottom: 20px;
-  }
-  
-  .card-missao h2, .card-visao h2 {
-    color: #2c3e50;
-    margin-bottom: 20px;
-    font-size: 1.8em;
-  }
-  
-  .card-missao p, .card-visao p {
-    color: #7f8c8d;
-    line-height: 1.6;
-    font-size: 1.1em;
-  }
-  
-  /* Valores */
-  .valores-section {
-    padding: 80px 0;
-    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-  }
-  
-  .section-title {
-    text-align: center;
-    font-size: 2.5em;
-    color: #2c3e50;
-    margin-bottom: 50px;
-    font-weight: 700;
+    grid-template-columns: 1fr;
   }
   
   .valores-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 30px;
-  }
-  
-  .valor-card {
-    background: white;
-    padding: 30px;
-    border-radius: 12px;
-    text-align: center;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-    transition: transform 0.3s ease;
-  }
-  
-  .valor-card:hover {
-    transform: translateY(-5px);
-  }
-  
-  .valor-icon {
-    font-size: 2.5em;
-    margin-bottom: 15px;
-  }
-  
-  .valor-card h3 {
-    color: #2c3e50;
-    margin-bottom: 15px;
-    font-size: 1.3em;
-  }
-  
-  .valor-card p {
-    color: #7f8c8d;
-    line-height: 1.5;
-  }
-  
-  /* Métricas */
-  .metricas-section {
-    padding: 60px 0;
-    background: white;
-  }
-  
-  .metricas-grid {
-    display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 40px;
-    text-align: center;
   }
   
-  .metrica-item {
-    padding: 20px;
+  .card-missao, .card-visao {
+    padding: 30px 20px;
   }
   
-  .metrica-numero {
-    font-size: 3em;
-    font-weight: 700;
-    color: #667eea;
-    margin-bottom: 10px;
+  .section-title {
+    font-size: 2em;
   }
-  
-  .metrica-texto {
-    color: #7f8c8d;
-    font-weight: 600;
-    font-size: 1.1em;
-  }
-  
-  /* Abordagem */
-  .abordagem-section {
-    padding: 80px 0;
-    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-  }
-  
-  .abordagem-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-    gap: 40px;
-  }
-  
-  .abordagem-card {
-    background: white;
-    padding: 40px;
-    border-radius: 15px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-  }
-  
-  .abordagem-card h3 {
-    color: #2c3e50;
-    margin-bottom: 25px;
-    font-size: 1.5em;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  
-  .abordagem-card ul {
-    list-style: none;
-    padding: 0;
-  }
-  
-  .abordagem-card li {
-    padding: 12px 0;
-    color: #7f8c8d;
-    border-bottom: 1px solid #ecf0f1;
-    font-size: 1.1em;
-  }
-  
-  .abordagem-card li:last-child {
-    border-bottom: none;
-  }
-  
-  .abordagem-card li:before {
-    content: "☉";
-    color: #667eea;
-    font-weight: bold;
-    margin-right: 10px;
-  }
-  
-  /* Oferta */
-  .oferta-section {
-    padding: 80px 0;
-    background: white;
-  }
-  
-  .oferta-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 30px;
-  }
-  
-  .oferta-card {
-    background: #f8f9fa;
-    padding: 40px 30px;
-    border-radius: 12px;
-    text-align: center;
-    border-top: 4px solid #764ba2;
-    transition: transform 0.3s ease;
-  }
-  
-  .oferta-card:hover {
-    transform: translateY(-5px);
-  }
-  
-  .oferta-card h3 {
-    color: #2c3e50;
-    margin-bottom: 20px;
-    font-size: 1.4em;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-  }
-  
-  .oferta-card p {
-    color: #7f8c8d;
-    line-height: 1.6;
-    font-size: 1.1em;
-  }
-  
-  /* Responsividade */
-  @media (max-width: 768px) {
-    .page-hero h1 {
-      font-size: 2.2em;
-    }
-    
-    .page-hero p {
-      font-size: 1.1em;
-    }
-    
-    .missao-visao-grid,
-    .abordagem-grid {
-      grid-template-columns: 1fr;
-    }
-    
-    .valores-grid {
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    }
-    
-    .card-missao, .card-visao {
-      padding: 30px 20px;
-    }
-    
-    .section-title {
-      font-size: 2em;
-    }
-  }
+}

@@ -16,6 +16,8 @@ const Header = () => {
           <Link to="/" onClick={() => setIsMenuOpen(false)}>Início</Link>
           <Link to="/servicos" onClick={() => setIsMenuOpen(false)}>Serviços</Link>
           <Link to="/sobre" onClick={() => setIsMenuOpen(false)}>Sobre</Link>
+          <Link to="/participante" onClick={() => setIsMenuOpen(false)}>Participante</Link>
+          <Link to="/admin" onClick={() => setIsMenuOpen (false)}>Admin</Link>
           <Link to="/inscricao" className="btn-primary" onClick={() => setIsMenuOpen(false)}>
             Cadastrar
           </Link>

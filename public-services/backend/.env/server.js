@@ -6,18 +6,18 @@ import userRoutes from './routes/users.js';
 
 DB_HOST=localhost
 DB_USER=root
-DB_PASSWORD=1234
+DB_PASSWORD=root
 DB_NAME=Gestão_Pública
-DB_PORT=3306
+DB_PORT=3000
 
 
 dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 3000;
 
 connectDB();
-
+  
 app.use(cors());
 app.use(express.json());
 
@@ -43,6 +43,39 @@ app.use('*', (req, res) => {
   res.status(404).json({
     success: false,
     message: 'Rota não encontrada'
+  });
+});
+
+
+app.delete('/api/inscricoes/:id', (req, res) => {
+  const { id } = req.params;
+  
+  console.log('🔴 TENTANDO EXCLUIR ID:', id);
+  
+  const query = 'DELETE FROM inscricoes WHERE id = ?';
+  
+  db.query(query, [id], (error, results) => {
+    if (error) {
+      console.log('❌ Erro MySQL:', error);
+      return res.status(500).json({ 
+        success: false, 
+        error: `Erro ao excluir: ${error.message}` 
+      });
+    }
+    
+    console.log('✅ Resultado da exclusão:', results);
+    
+    if (results.affectedRows === 0) {
+      return res.status(404).json({ 
+        success: false, 
+        error: 'Cadastro não encontrado' 
+      });
+    }
+    
+    res.json({
+      success: true,
+      message: 'Cadastro excluído com sucesso'
+    });
   });
 });
 

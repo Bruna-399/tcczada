@@ -14,9 +14,11 @@ const Footer = () => {
             <h4>Acesso Rápido</h4>
             <ul>
               <li><a href="/">Início</a></li>
+              <li><a href="/participante">Participante</a></li>
               <li><a href="/servicos">Serviços</a></li>
               <li><a href="/sobre">Sobre</a></li>
               <li><a href="/inscricao">Cadastro</a></li>
+              <li><a href="/admin">Admin</a></li>
             </ul>
           </div>
           
